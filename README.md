@@ -23,3 +23,10 @@ Die Seite über „Teilen“ → „Zum Home-Bildschirm“ als App ablegen. Dann
 - Fotos: Unsplash-Lizenz – Denys Kostyuchenko, Pratham Verma, krzhck, Conny Schneider, Matthew Payne, Nik Iurev, Chad Stembridge, Mohamed Maamoun
 - Schriften: Anton (Vernon Adams) und DM Sans (Colophon Foundry), SIL Open Font License 1.1
 - Erklärvideos (verlinkt): studyflix.de
+
+## Argument-Check 📵
+
+Ausgeführtes Argument (3B-Regel) fotografieren, selbst einschätzen und mit dem Schul-Chatbot **telli** (ByCS) Feedback nach Kriterien holen:
+https://pompi93.github.io/neon-bay-eroerterung/argument-check/
+
+Die Seite speichert und überträgt keine Daten. Das Foto laden die Schülerinnen und Schüler selbst in telli hoch.
