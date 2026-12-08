@@ -151,10 +151,9 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:24px;
   <h2><span class="n">4</span>Ab zu telli 🤖</h2>
   <p class="sub">Dein Feedback-Auftrag ist fertig. Kopiere ihn und schick ihn zusammen mit deinem Foto an telli.</p>
   <div class="prompt" id="prompt"></div>
-  <div class="btns" style="justify-content:flex-start"><button class="btn green" id="copy">📋 Auftrag kopieren</button><a class="btn sec" href="https://www.bycs.de/" target="_blank" rel="noopener" style="text-decoration:none">🔗 ByCS öffnen</a></div>
+  <div class="btns" style="justify-content:flex-start"><button class="btn green" id="copy">📋 Auftrag kopieren</button><a class="btn sec hidden" id="tellilink" href="#" target="_blank" rel="noopener" style="text-decoration:none">🤖 telli öffnen</a></div>
   <ol class="howto">
-    <li>Melde dich in der <b>ByCS</b> an und öffne <b>telli</b>.</li>
-    <li>Starte einen <b>neuen Chat</b>.</li>
+    <li id="howOpen">Scanne den <b>QR-Code</b> deiner Lehrkraft oder öffne ihren <b>telli-Link</b>. Du brauchst <b>kein eigenes Konto</b>.</li>
     <li id="howFoto">Lade dein <b>Foto</b> hoch (Büroklammer- oder Bild-Symbol).</li>
     <li>Füge den <b>Auftrag</b> ins Textfeld ein (lange drücken → Einfügen) und schick ihn ab.</li>
     <li>Lies das Feedback in Ruhe durch. Stimmt die <b>Abschrift</b>? Wenn telli etwas falsch gelesen hat, sag es ihm.</li>
@@ -184,7 +183,11 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:24px;
   <p>Die Seite führt durch Selbstcheck, Foto und Feedback-Auftrag. Die Kriterien entsprechen dem Bewertungsbogen zur Probe (Inhalt mit 3B-Regel, Wortebene, Satzebene). Die KI gibt nur Ampeln und Tipps, keine Punkte oder Noten.</p>
   <p><b>Datenschutz:</b> Die Seite speichert und überträgt nichts. Die Schülerinnen und Schüler laden ihr Foto selbst in telli hoch. Bitte darauf achten, dass kein Name auf dem Foto steht.</p>
   <p><b>Bitte vorab testen:</b> Ob telli bei euch Bilder annimmt, hängt vom eingestellten Sprachmodell ab. Falls nicht, nutzen die Schüler den Reiter „Text abtippen“ – der Text wird dann automatisch in den Auftrag eingefügt.</p>
-  <p>Wenn du in telli eigene Assistenten bzw. Lernszenarien anlegen kannst, kannst du diesen Auftrag dort als Vorgabe hinterlegen:</p>
+  <p><b>Zugang ohne Schülerkonto:</b> Melde dich selbst in telli an, lege ein <b>Lernszenario</b> an und füge die Vorlage unten als Anweisung ein. Teile das Lernszenario zeitlich begrenzt per QR-Code oder Link (z. B. am Beamer). Die Schülerinnen und Schüler brauchen dafür kein eigenes Konto.</p>
+  <p><b>Optional:</b> Füge hier deinen telli-Link ein. Dann bekommst du einen Link zu dieser Seite, auf der der Knopf „telli öffnen“ direkt zu deinem Lernszenario führt.</p>
+  <input class="inp" id="tl" placeholder="https://… (dein telli-Freigabelink)">
+  <div class="hint" id="tlout"></div>
+  <p style="margin-top:14px">Vorlage für das Lernszenario:</p>
   <div class="prompt" id="tprompt" style="max-height:220px"></div>
   <div class="btns" style="justify-content:flex-start"><button class="btn sec" id="tcopy">📋 Lehrkraft-Vorlage kopieren</button></div>
 </details>
@@ -326,6 +329,12 @@ $("#txt").addEventListener("input", e => { const n = words(e.target.value); cons
 $("#rev").addEventListener("input", e => { $("#wc2").textContent = words(e.target.value); });
 $("#lrs").addEventListener("change", () => { delete S.self.rs; delete S.tel.rs; });
 $("#tprompt").textContent = promptText(true);
+const TL = new URLSearchParams(location.search).get("telli");
+if (TL && /^https:\/\//.test(TL)) { const a = $("#tellilink"); a.href = TL; a.classList.remove("hidden"); $("#howOpen").innerHTML = "Tippe auf <b>„telli öffnen“</b> oder scanne den QR-Code deiner Lehrkraft. Du brauchst <b>kein eigenes Konto</b>."; }
+$("#tl").addEventListener("input", e => { const v = e.target.value.trim(); const o = $("#tlout");
+  if (!/^https:\/\//.test(v)) { o.textContent = v ? "Der Link muss mit https:// beginnen." : ""; return; }
+  const link = location.origin + location.pathname + "?telli=" + encodeURIComponent(v); o.innerHTML = "";
+  const a = document.createElement("a"); a.href = link; a.textContent = link; a.target = "_blank"; o.append("Link für deine Klasse: ", a); });
 nav();
 })();
 </script>

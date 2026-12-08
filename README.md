@@ -26,7 +26,7 @@ Die Seite über „Teilen“ → „Zum Home-Bildschirm“ als App ablegen. Dann
 
 ## Argument-Check 📵
 
-Ausgeführtes Argument (3B-Regel) fotografieren, selbst einschätzen und mit dem Schul-Chatbot **telli** (ByCS) Feedback nach Kriterien holen:
+Ausgeführtes Argument (3B-Regel) fotografieren, selbst einschätzen und mit dem Schul-Chatbot **telli** Feedback nach Kriterien holen (Zugang über ein Lernszenario der Lehrkraft, kein Schülerkonto nötig):
 https://pompi93.github.io/neon-bay-eroerterung/argument-check/
 
 Die Seite speichert und überträgt keine Daten. Das Foto laden die Schülerinnen und Schüler selbst in telli hoch.
