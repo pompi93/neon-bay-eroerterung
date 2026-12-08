@@ -76,6 +76,10 @@ textarea { min-height:190px; resize:vertical; line-height:1.55; }
 .howto { counter-reset:h; list-style:none; padding:0; margin:12px 0 0; }
 .howto li { counter-increment:h; position:relative; padding:10px 12px 10px 52px; margin-bottom:8px; background:#fafbff; border-radius:14px; border:2px solid #edf0f7; }
 .howto li::before { content:counter(h); position:absolute; left:12px; top:10px; width:28px; height:28px; border-radius:50%; background:var(--blue); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; }
+.act { display:flex; gap:12px; padding:14px; border-radius:16px; background:#fafbff; border:2px solid #edf0f7; margin-bottom:10px; }
+.act .an { flex:none; width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:17px; }
+.act .ab { flex:1; min-width:0; }
+.act .ab > b { font-size:17px; }
 .note { background:#fff8db; border:2px solid #ffe066; border-radius:14px; padding:10px 12px; margin-top:12px; font-size:15px; }
 .priv { background:#e6fcf5; border:2px solid #96f2d7; border-radius:14px; padding:10px 12px; margin-top:12px; font-size:15px; }
 .cmp th, .cmp td { padding:8px 6px; text-align:left; border-bottom:1px solid #edf0f7; font-size:15px; }
@@ -149,15 +153,27 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:24px;
 <!-- Schritt 4 -->
 <section class="card step hidden" data-step="4">
   <h2><span class="n">4</span>Ab zu telli 🤖</h2>
-  <p class="sub">Dein Feedback-Auftrag ist fertig. Kopiere ihn und schick ihn zusammen mit deinem Foto an telli.</p>
-  <div class="prompt" id="prompt"></div>
-  <div class="btns" style="justify-content:flex-start"><button class="btn green" id="copy">📋 Auftrag kopieren</button><a class="btn sec hidden" id="tellilink" href="#" target="_blank" rel="noopener" style="text-decoration:none">🤖 telli öffnen</a></div>
-  <ol class="howto">
-    <li id="howOpen">Scanne den <b>QR-Code</b> deiner Lehrkraft oder öffne ihren <b>telli-Link</b>. Du brauchst <b>kein eigenes Konto</b>.</li>
-    <li id="howFoto">Lade dein <b>Foto</b> hoch (Büroklammer- oder Bild-Symbol).</li>
-    <li>Füge den <b>Auftrag</b> ins Textfeld ein (lange drücken → Einfügen) und schick ihn ab.</li>
-    <li>Lies das Feedback in Ruhe durch. Stimmt die <b>Abschrift</b>? Wenn telli etwas falsch gelesen hat, sag es ihm.</li>
-  </ol>
+  <p class="sub">Zwei Klicks, dann bekommst du dein Feedback. Du brauchst <b>kein eigenes Konto</b>.</p>
+  <div class="act">
+    <div class="an">1</div>
+    <div class="ab"><b id="a1t">Foto kopieren und telli öffnen</b>
+      <div class="hint" id="a1h">Dein Foto wird kopiert und telli öffnet sich. Tippe dort lange ins Textfeld und wähle <b>„Einfügen“</b>. Klappt das nicht, lade das Foto mit dem Büroklammer- oder Bild-Symbol hoch.</div>
+      <div class="btns" style="justify-content:flex-start;margin-top:10px"><button class="btn green" id="go1">📸 ➜ 🤖 Foto kopieren &amp; telli öffnen</button><button class="btn sec" id="savePic">💾 Foto speichern</button></div></div>
+  </div>
+  <div class="act">
+    <div class="an">2</div>
+    <div class="ab"><b>Nachricht kopieren und in telli abschicken</b>
+      <div class="hint">Komm hierher zurück, kopiere die Nachricht, füge sie in telli unter deinem Foto ein und schick alles ab.</div>
+      <div class="prompt" id="prompt" style="margin-top:10px;max-height:220px"></div>
+      <div class="btns" style="justify-content:flex-start;margin-top:10px"><button class="btn green" id="copy">📋 Nachricht kopieren</button><a class="btn sec" id="tellilink" href="#" target="_blank" rel="noopener" style="text-decoration:none">🤖 telli nochmal öffnen</a></div></div>
+  </div>
+  <div class="act">
+    <div class="an">3</div>
+    <div class="ab"><b>Feedback lesen</b><div class="hint">Stimmt die <b>Abschrift</b> deines Fotos? Wenn telli etwas falsch gelesen hat, sag es ihm. Dann geht's hier mit Schritt 5 weiter.</div></div>
+  </div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:#4c1d95">Kein Link von deiner Lehrkraft? Ausführlichen Auftrag kopieren</summary>
+    <p class="hint">Diesen Auftrag kannst du in einen ganz normalen telli-Chat einfügen.</p>
+    <button class="btn sec" id="copyFull">📋 Ausführlichen Auftrag kopieren</button></details>
   <div class="note">⚠️ Eine KI kann sich irren. Das Feedback ist ein <b>Tipp</b>, keine Note. Wenn dir etwas komisch vorkommt, frag deine Lehrkraft.</div>
   <div class="btns"><button class="btn sec" data-prev>⬅ Zurück</button><button class="btn" data-next>Feedback auswerten ➜</button></div>
 </section>
@@ -184,7 +200,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:24px;
   <p><b>Datenschutz:</b> Die Seite speichert und überträgt nichts. Die Schülerinnen und Schüler laden ihr Foto selbst in telli hoch. Bitte darauf achten, dass kein Name auf dem Foto steht.</p>
   <p><b>Bitte vorab testen:</b> Ob telli bei euch Bilder annimmt, hängt vom eingestellten Sprachmodell ab. Falls nicht, nutzen die Schüler den Reiter „Text abtippen“ – der Text wird dann automatisch in den Auftrag eingefügt.</p>
   <p><b>Zugang ohne Schülerkonto:</b> Melde dich selbst in telli an, lege ein <b>Lernszenario</b> an und füge die Vorlage unten als Anweisung ein. Teile das Lernszenario zeitlich begrenzt per QR-Code oder Link (z. B. am Beamer). Die Schülerinnen und Schüler brauchen dafür kein eigenes Konto.</p>
-  <p><b>Optional:</b> Füge hier deinen telli-Link ein. Dann bekommst du einen Link zu dieser Seite, auf der der Knopf „telli öffnen“ direkt zu deinem Lernszenario führt.</p>
+  <p>Der Knopf „telli öffnen“ führt bereits zu deinem Lernszenario. Wenn du eine <b>neue Freigabe</b> erstellst, füge hier den neuen Link ein – du bekommst dann einen passenden Link zu dieser Seite für deine Klasse.</p>
   <input class="inp" id="tl" placeholder="https://… (dein telli-Freigabelink)">
   <div class="hint" id="tlout"></div>
   <p style="margin-top:14px">Vorlage für das Lernszenario:</p>
@@ -299,9 +315,20 @@ Wichtig:
 - Sprich ${forTeacher ? "die Schülerin oder den Schüler" : "mich"} mit „du“ an, schreib in einfacher Sprache und fass dich kurz (höchstens 250 Wörter ohne Abschrift).`;
   return head + "\n" + steps.join("\n") + "\n" + rules;
 }
+function shortMsg() {
+  const txt = $("#txt").value.trim();
+  return (S.mode === "text" ? "Hier ist mein ausgeführtes Argument." : "Mein ausgeführtes Argument steht auf dem Foto.") + `
+Meine Position: Ich bin ${pos()} ein Handyverbot an Schulen.
+Mein Gliederungspunkt: ${$("#claim").value.trim()}` + (lrs() ? "\nIch habe LRS. Bitte bewerte die Rechtschreibung nicht." : "") +
+  (S.mode === "text" ? `\n\nMein Argument:\n"""\n${txt}\n"""` : "") + "\n\nBitte gib mir Feedback nach deinen Kriterien.";
+}
 function buildPrompt() {
-  $("#prompt").textContent = promptText(false);
-  $("#howFoto").classList.toggle("hidden", S.mode === "text");
+  $("#prompt").textContent = shortMsg();
+  const foto = S.mode === "foto";
+  $("#a1t").textContent = foto ? "Foto kopieren und telli öffnen" : "telli öffnen";
+  $("#a1h").innerHTML = foto ? $("#a1h").dataset.foto : "telli öffnet sich in einem neuen Tab. Komm danach hierher zurück.";
+  $("#go1").innerHTML = foto ? "📸 ➜ 🤖 Foto kopieren &amp; telli öffnen" : "🤖 telli öffnen";
+  $("#savePic").classList.toggle("hidden", !foto);
 }
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); toast("📋 Kopiert! Jetzt in telli einfügen."); }
@@ -315,14 +342,39 @@ document.addEventListener("click", e => {
   if (t.hasAttribute("data-prev")) go(S.step - 1);
   if (t.dataset.amp) { const st = t.dataset.amp; S[st][t.dataset.k] = t.dataset.v; t.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === t)); if (st === "tel") renderCmp(); }
   if (t.dataset.tab) { S.mode = t.dataset.tab; $$(".tabs button").forEach(b => b.classList.toggle("on", b === t)); $("#tab-foto").classList.toggle("hidden", S.mode !== "foto"); $("#tab-text").classList.toggle("hidden", S.mode !== "text"); }
-  if (t.id === "copy") copy(promptText(false));
+  if (t.id === "copy") copy(shortMsg());
+  if (t.id === "copyFull") copy(promptText(false));
+  if (t.id === "go1") goTelli();
+  if (t.id === "savePic") savePic();
   if (t.id === "tcopy") copy(promptText(true));
   if (t.id === "finish") { $$(".step").forEach(s => s.classList.add("hidden")); $("#done").classList.remove("hidden"); S.step = 6; nav(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   if (t.id === "restart") { if (confirm("Alles zurücksetzen und ein neues Argument prüfen?")) location.reload(); }
   if (t.id === "printme") { $$(".step").forEach(s => s.classList.remove("hidden")); window.print(); $$(".step").forEach(s => s.classList.add("hidden")); }
 });
+let PNG = null, FILE = null;
+function toPng(file) {
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => {
+    const k = Math.min(1, 1800 / Math.max(img.width, img.height)); const c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(b => b ? res(b) : rej(new Error("png")), "image/png"); }; img.onerror = rej; img.src = URL.createObjectURL(file); });
+}
+async function goTelli() {
+  let ok = false;
+  if (S.mode === "foto" && FILE) {
+    try {
+      if (!PNG) PNG = toPng(FILE);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": PNG })]); ok = true;
+    } catch (e) { ok = false; }
+  }
+  window.open(TELLI, "_blank", "noopener");
+  if (S.mode === "foto") toast(ok ? "📸 Foto kopiert! In telli lange tippen → Einfügen." : "Lade dein Foto in telli mit dem Bild-Symbol hoch.");
+}
+function savePic() {
+  if (!FILE) return; const a = document.createElement("a"); a.href = URL.createObjectURL(FILE); a.download = "mein-argument." + ((FILE.type.split("/")[1] || "jpg").replace("jpeg", "jpg")); document.body.appendChild(a); a.click(); a.remove();
+  toast("💾 Foto gespeichert – in telli über das Bild-Symbol hochladen.");
+}
 $("#file").addEventListener("change", e => {
-  const f = e.target.files[0]; if (!f) return;
+  const f = e.target.files[0]; if (!f) return; FILE = f; PNG = null;
   const url = URL.createObjectURL(f); const img = $("#preview"); img.src = url; img.classList.remove("hidden"); S.photo = true;
   toast("📸 Foto bereit – ist alles gut lesbar?");
 });
@@ -330,8 +382,11 @@ $("#txt").addEventListener("input", e => { const n = words(e.target.value); cons
 $("#rev").addEventListener("input", e => { $("#wc2").textContent = words(e.target.value); });
 $("#lrs").addEventListener("change", () => { delete S.self.rs; delete S.tel.rs; });
 $("#tprompt").textContent = promptText(true);
-const TL = new URLSearchParams(location.search).get("telli");
-if (TL && /^https:\/\//.test(TL)) { const a = $("#tellilink"); a.href = TL; a.classList.remove("hidden"); $("#howOpen").innerHTML = "Tippe auf <b>„telli öffnen“</b> oder scanne den QR-Code deiner Lehrkraft. Du brauchst <b>kein eigenes Konto</b>."; }
+const DEFAULT_TELLI = "https://app.ais-chat.schule/ua/learning-scenarios/c489a454-2c50-4bb1-83c8-da6bd96f9b96/dialog?inviteCode=LDNJEGFL";
+const TLP = new URLSearchParams(location.search).get("telli");
+const TELLI = TLP && /^https:\/\//.test(TLP) ? TLP : DEFAULT_TELLI;
+$("#tellilink").href = TELLI;
+$("#a1h").dataset.foto = $("#a1h").innerHTML;
 $("#tl").addEventListener("input", e => { const v = e.target.value.trim(); const o = $("#tlout");
   if (!/^https:\/\//.test(v)) { o.textContent = v ? "Der Link muss mit https:// beginnen." : ""; return; }
   const link = location.origin + location.pathname + "?telli=" + encodeURIComponent(v); o.innerHTML = "";
