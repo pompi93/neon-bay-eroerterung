@@ -140,7 +140,7 @@ footer { text-align:center; color:var(--muted); font-size:13px; margin-top:24px;
   </div>
   <div id="tab-text" class="hidden">
     <textarea id="txt" placeholder="Tippe hier dein ausgeführtes Argument ab – genau so, wie du es geschrieben hast (auch mit Fehlern)."></textarea>
-    <div class="hint">Wörter: <span class="wc" id="wc">0</span> · Ziel: ca. 100 Wörter</div>
+    <div class="hint">Wörter: <span class="wc" id="wc">0</span> · Ziel: ca. 100–150 Wörter</div>
   </div>
   <div class="priv">🔒 Diese Seite speichert und verschickt <b>nichts</b>. Dein Foto bleibt auf deinem Gerät, bis du es selbst in telli hochlädst.</div>
   <div class="btns"><button class="btn sec" data-prev>⬅ Zurück</button><button class="btn" data-next>Auftrag erstellen ➜</button></div>
@@ -201,7 +201,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const STEPS = ["Argument", "Selbstcheck", "Foto", "telli", "Auswerten"];
 const CRIT = [
   { g: "A", k: "beh", t: "Behauptung", d: "klar formuliert und passend zum Thema", tag: "r" },
-  { g: "A", k: "beg", t: "Begründung", d: "schlüssig, mit weil / denn / da", tag: "b" },
+  { g: "A", k: "beg", t: "Begründung", d: "ausführlich: mindestens 2–3 Gründe, jeder erklärt – ein weil-Satz reicht nicht", tag: "b" },
   { g: "A", k: "bsp", t: "Beispiel", d: "konkret und passend zur Begründung", tag: "g" },
   { g: "A", k: "zus", t: "Zusammenhang", d: "die drei Teile bauen aufeinander auf", tag: "p" },
   { g: "B", k: "rs", t: "Rechtschreibung", d: "Wörter richtig geschrieben", tag: "p" },
@@ -276,7 +276,8 @@ So gehst du vor:`;
   steps.push(`${n++}. Bewerte das Argument mit einer Ampel (🟢 gut gelungen, 🟡 teilweise gelungen, 🔴 noch nicht gelungen). Schreib zu jeder Ampel einen kurzen Satz, der sich auf eine Stelle im Text bezieht:
    A) Inhalt und Argumentation
    - Behauptung: klar formuliert und passend zum Thema
-   - Begründung: schlüssig und nachvollziehbar, mit Verknüpfungswörtern (weil, denn, da …)
+   - Begründung: ausführlich und schlüssig. Sie muss mindestens zwei, besser drei verschiedene Gründe nennen, die die Behauptung stützen. Jeder Grund wird erklärt und mit Verknüpfungswörtern angeschlossen (weil, denn, da, außerdem, zudem, deshalb …).
+     Ampel für die Begründung: 🟢 = mindestens zwei Gründe, die jeweils erklärt werden · 🟡 = zwei Gründe, aber nur knapp oder kaum erklärt · 🔴 = nur ein Grund, z. B. ein einzelner weil-Satz. Ein einzelner weil-Satz ist als Begründung ungenügend.
    - Beispiel/Beleg: konkret, anschaulich und passend zur Begründung
    - Zusammenhang: Behauptung, Begründung und Beispiel bauen logisch aufeinander auf
    B) Wortebene
@@ -289,7 +290,7 @@ So gehst du vor:`;
    - Abwechslungsreiche Satzanfänge und Satzmuster, sinnvolle Überleitungen
    - Zeichensetzung (vor allem Kommas vor weil, dass, denn)`);
   steps.push(`${n++}. Nenne eine Sache, die besonders gut gelungen ist.`);
-  steps.push(`${n++}. Gib die zwei wichtigsten Tipps zur Verbesserung. Zeig bei jedem Tipp an einer Stelle aus dem Text, wie man es besser machen kann.`);
+  steps.push(`${n++}. Gib die zwei wichtigsten Tipps zur Verbesserung. Zeig bei jedem Tipp an einer Stelle aus dem Text, wie man es besser machen kann. Ist die Begründung nicht 🟢, muss ein Tipp zeigen, welche weiteren Gründe ${forTeacher ? "die Schülerin oder der Schüler" : "ich"} ergänzen ${forTeacher ? "kann" : "kann"} (als Frage oder Stichwort, nicht als fertiger Text).`);
   if (!noRS) steps.push(`${n++}. Liste bis zu 5 Rechtschreibfehler mit der richtigen Schreibweise und der passenden Rechtschreibstrategie auf (Mitsprechen, Silben, Regeln, Wortstamm, Ableiten, Verlängern, Wortbausteine).`);
   const rules = `
 Wichtig:
@@ -325,7 +326,7 @@ $("#file").addEventListener("change", e => {
   const url = URL.createObjectURL(f); const img = $("#preview"); img.src = url; img.classList.remove("hidden"); S.photo = true;
   toast("📸 Foto bereit – ist alles gut lesbar?");
 });
-$("#txt").addEventListener("input", e => { const n = words(e.target.value); const w = $("#wc"); w.textContent = n; w.className = "wc " + (n >= 80 ? "ok" : "low"); });
+$("#txt").addEventListener("input", e => { const n = words(e.target.value); const w = $("#wc"); w.textContent = n; w.className = "wc " + (n >= 100 ? "ok" : "low"); });
 $("#rev").addEventListener("input", e => { $("#wc2").textContent = words(e.target.value); });
 $("#lrs").addEventListener("change", () => { delete S.self.rs; delete S.tel.rs; });
 $("#tprompt").textContent = promptText(true);
